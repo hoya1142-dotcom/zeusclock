@@ -90,7 +90,7 @@ const BOSSES = [
  {id:"chimera",name:"키메라",type:"주간",weekDay:6,hour:21},
  {id:"skotolasma-front",name:"선봉의 스코톨라스마",type:"주간",weekDay:4,hour:21,secondDay:1},
  {id:"skotolasma-fall",name:"함락의 스코톨라스마",type:"주간",weekDay:4,hour:21,secondDay:1},
- {id:"abyss",name:"심연의 틈",type:"일일",dailyHours:[0,12,18]}
+ {id:"abyss",name:"심연의 틈",type:"일일",dailyHours:[12,19,23]}
 ];
 const defaults = Object.fromEntries(BOSSES.map(b=>[b.id,null]));
 let states = {...defaults,...JSON.parse(localStorage.getItem("zeus-boss-states")||"{}")};
