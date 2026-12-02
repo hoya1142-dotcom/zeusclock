@@ -146,7 +146,7 @@ function render(){
   const ms=b.next?b.next-now:null, isReady=ms!==null&&ms<=0;
   const spawn=b.next?b.next.toLocaleString("ko-KR",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}):"시간 미설정";
   const countdown=ms===null?"--:--:--":fmt(ms);
-  const repeatHours=b.cycle||b.cycleHours;const cycle=b.fixedDays?.length?"매주 "+b.fixedDays.map(d=>"일월화수목금토"[d]).join("·")+" "+b.fixedTime+" 고정젠":repeatHours?`${repeatHours}시간 자동 반복`:(bossCategory(b)==="주간"?"정기 출현":bossCategory(b)==="일일"?"00시 · 12시 · 18시":"직접 시간 설정");
+  const repeatHours=b.cycle||b.cycleHours;const cycle=b.fixedDays?.length?"매주 "+b.fixedDays.map(d=>"일월화수목금토"[d]).join("·")+" "+b.fixedTime+" 고정젠":repeatHours?`${repeatHours}시간 자동 반복`:(bossCategory(b)==="주간"?"정기 출현":bossCategory(b)==="일일"?"12시 · 17시 · 23시":"직접 시간 설정");
   return `<article class="boss"><div><div class="boss-name">${b.name}<span class="tag ${tag(b)}">${bossCategory(b)}</span>${b.isInterBoss?'<span class="tag">인터보스</span>':""}</div><div class="boss-meta">${cycle}</div></div><div><div class="time-label">남은 시간</div><div class="timer ${isReady?"ready":""}">${countdown}</div></div><div><div class="time-label">다음 젠 시각</div><div style="font-size:12px;font-weight:700">${spawn}</div></div><div class="boss-actions">${bossCategory(b)!=="주간"&&bossCategory(b)!=="일일"?`<button class="btn primary" data-cut="${b.id}">⚔ 컷 등록</button>`:""}<button class="btn" data-set="${b.id}">설정</button>${b.id.startsWith("custom-")?`<button class="btn danger icon-delete" data-delete="${b.id}" title="보스 삭제" aria-label="보스 삭제">×</button>`:""}</div></article>`;
  }).join("")||'<div class="empty">표시할 보스가 없습니다.</div>';
 }
